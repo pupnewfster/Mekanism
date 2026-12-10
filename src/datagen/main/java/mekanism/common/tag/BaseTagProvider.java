@@ -12,9 +12,9 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import mekanism.api.text.EnumColorCollection;
 import mekanism.common.Mekanism;
+import mekanism.common.fluid.MekanismFluid;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.FluidDeferredRegister;
-import mekanism.common.registration.impl.FluidDeferredRegister.MekanismFluidType;
 import mekanism.common.registration.impl.FluidRegistryObject;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -190,15 +190,11 @@ public abstract class BaseTagProvider implements DataProvider {
         }
         MekanismTagBuilder<Fluid> floatableTag = getBuilder(FluidTags.ENTITY_FLOATABLE);
         int waterDensity = NeoForgeMod.WATER_TYPE.value().getDensity();
-        for (FluidRegistryObject<MekanismFluidType, ?, ?, LiquidBlock, ? extends BucketItem> entry : register.getEntries()) {
+        for (FluidRegistryObject<MekanismFluid, LiquidBlock, ? extends BucketItem> entry : register.getEntries()) {
             //If it is less dense than water allow it to be considered as a fluid that entities can float in
             if (entry.getFluidType().getDensity() <= waterDensity) {
                 floatableTag.add(entry.key(), entry.getFlowingFluid().key());
             }
         }
-    }
-
-    protected void addToTag(TagKey<Fluid> tag, FluidRegistryObject<?, ?, ?, ?, ?> fluidRO) {
-        getBuilder(tag).add(fluidRO, fluidRO.getFlowingFluid());
     }
 }

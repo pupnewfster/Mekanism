@@ -438,7 +438,7 @@ void setupTasks(SourceSet sourceSet) {
     tasks.named(sourceSet.processResourcesTaskName, ProcessResources, {
         duplicatesStrategy = DuplicatesStrategy.FAIL
         var versionProperties = ['file'       : ['jarVersion': mod_version], 'mc_version': minecraft_version_range, 'neo_version': neo_version_range,
-                                 'jei_version': jei_version_range, 'athena_version': athena_version_range, 'nerb_version': nerb_version_range]
+                                 'jei_version': jei_version_range]
         //Mark the properties as inputs so that when they change things update
         inputs.properties(versionProperties)
         filesMatching('META-INF/neoforge.mods.toml') { expand(versionProperties) }
@@ -816,7 +816,7 @@ dependencies {
     integrationCuriosCompileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")
     integrationRecipeStagesCompileOnly("com.blamejared.recipestages:RecipeStages:${recipe_stages_version}")
     integrationOpenComputersCompileOnly("li.cil.oc:opencomputers:${oc_rebooted_version}:api")
-    integrationComputerCraftCompileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cc_tweaked_version}")
+    integrationComputerCraftCompileOnly("cc.tweaked:cc-tweaked-${previous_minor_minecraft_version}-forge-api:${cc_tweaked_version}")
     //integrationComputerCraftLocalRuntime("cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cc_tweaked_version}")
     integrationFramedblocksCompileOnly("curse.maven:framedblocks-441647:${framedblocks_id}")
 
